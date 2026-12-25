@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,10 +12,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
-  title: "Chronoquire — Freelance Time Tracking & Invoicing",
+  title: "Chronoquire — Precision Time Tracking & Invoicing for Solo Freelancers",
   description:
-    "Track billable hours across client projects, snapshot hourly rates per session, and generate clean invoices.",
+    "Switch between client projects across currencies, lock every hourly rate in integer cents, mix hours with fixed milestones, and share clean invoice links with zero platform fees.",
 };
 
 export default function RootLayout({
@@ -24,8 +31,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} bg-[#F4F4F5] text-[#18181B] antialiased`}>
+    <html lang="en" className="scroll-smooth">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} bg-[#F4F4F5] text-[#18181B] antialiased`}
+      >
         {children}
       </body>
     </html>
